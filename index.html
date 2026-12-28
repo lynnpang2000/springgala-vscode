@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SpringGala v2027.1 - VS Code 讽刺长图</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -16,19 +16,18 @@
     --bg-statusbar: #181c24;
     --border-color: #2a2f3a;
     --border-soft: #3a3f4b;
-    /* 文字颜色全部提亮，保证深色背景上清晰可读 */
-    --text-main: #c9d1d9;      /* 提亮：正文主色 */
-    --text-bright: #e6edf3;    /* 提亮：高亮白字 */
-    --text-muted: #8b949e;     /* 提亮：次级灰字 */
-    --text-dim: #9ba1ad;       /* 提亮：暗淡文字 */
+    --text-main: #c9d1d9;
+    --text-bright: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #9ba1ad;
     --green: #98c379;
     --blue: #61afef;
     --purple: #c678dd;
-    --orange: #e5a96f;         /* 稍提亮 */
+    --orange: #e5a96f;
     --yellow: #e5c07b;
     --cyan: #56b6c2;
-    --red: #f08890;            /* 稍提亮 */
-    --comment: #7d8590;        /* 提亮：注释色 */
+    --red: #f08890;
+    --comment: #7d8590;
     --dot-red: #ff5f56;
     --dot-yellow: #ffbd2e;
     --dot-green: #27c93f;
@@ -40,7 +39,7 @@
     background: var(--bg-canvas);
     font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
     min-height: 100vh;
-    padding: 80px 0 100px;
+    padding: 70px 16px 60px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -50,7 +49,7 @@
   /* ===== 顶部控制栏 ===== */
   .control-bar {
     position: fixed;
-    top: 20px;
+    top: 12px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 100;
@@ -58,27 +57,32 @@
     backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 14px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 95vw;
   }
-  .control-bar span {
+  .control-bar .label {
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 12px;
     font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+    white-space: nowrap;
   }
   .zoom-btn {
     background: transparent;
     border: 1px solid var(--border-soft);
     color: var(--text-dim);
-    padding: 5px 14px;
+    padding: 4px 10px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 12px;
     font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
     transition: all 0.2s;
+    white-space: nowrap;
   }
   .zoom-btn:hover {
     border-color: var(--blue);
@@ -94,12 +98,21 @@
   .cards-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 60px;
-    transition: transform 0.3s ease;
-    transform-origin: top center;
+    gap: 40px;
+    width: 100%;
+    max-width: 900px;
+    align-items: center;
   }
 
-  /* ===== 单张卡片 ===== */
+  /* ===== 卡片外层容器（控制布局尺寸） ===== */
+  .card-wrapper {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 900 / 1200;
+    position: relative;
+  }
+
+  /* ===== 单张卡片（固定 900x1200，通过 transform 缩放） ===== */
   .card {
     width: 900px;
     height: 1200px;
@@ -109,6 +122,10 @@
     box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
     display: flex;
     flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
   }
 
   /* ===== 顶部标题栏 ===== */
@@ -434,18 +451,18 @@
   }
 
   /* 语法高亮颜色 */
-  .kw { color: var(--purple); }           /* def, class, if, while, return, False */
-  .fn { color: var(--blue); }            /* 函数名 */
-  .cls { color: var(--cyan); }           /* 类名 */
-  .str { color: var(--green); }          /* 字符串 */
-  .num { color: var(--orange); }         /* 数字 */
-  .cmt { color: var(--comment); font-style: normal; }  /* 注释 */
-  .dec { color: var(--purple); }         /* 装饰器 */
-  .const { color: var(--yellow); }       /* 常量/布尔 */
-  .op { color: var(--text-bright); }     /* 运算符 */
-  .var { color: var(--text-main); }      /* 变量 */
-  .builtin { color: var(--cyan); }       /* 内置函数 */
-  .attr { color: var(--text-main); }     /* 属性 */
+  .kw { color: var(--purple); }
+  .fn { color: var(--blue); }
+  .cls { color: var(--cyan); }
+  .str { color: var(--green); }
+  .num { color: var(--orange); }
+  .cmt { color: var(--comment); font-style: normal; }
+  .dec { color: var(--purple); }
+  .const { color: var(--yellow); }
+  .op { color: var(--text-bright); }
+  .var { color: var(--text-main); }
+  .builtin { color: var(--cyan); }
+  .attr { color: var(--text-main); }
 
   /* ===== Log 内容样式（卡片3） ===== */
   .log-terminal {
@@ -533,198 +550,184 @@
 
 <!-- 顶部控制栏 -->
 <div class="control-bar">
-  <span>预览缩放：</span>
-  <button class="zoom-btn active" onclick="setZoom(1)">100%</button>
-  <button class="zoom-btn" onclick="setZoom(0.7)">70%</button>
-  <button class="zoom-btn" onclick="setZoom(0.55)">55%</button>
+  <span class="label">缩放：</span>
+  <button class="zoom-btn active" data-scale="auto" onclick="setZoom('auto')">自适应</button>
+  <button class="zoom-btn" data-scale="1" onclick="setZoom(1)">100%</button>
+  <button class="zoom-btn" data-scale="0.7" onclick="setZoom(0.7)">70%</button>
+  <button class="zoom-btn" data-scale="0.5" onclick="setZoom(0.5)">50%</button>
 </div>
 
 <div class="cards-wrapper" id="cardsWrapper">
 
   <!-- ===== 卡片 1：system_prompt.md ===== -->
-  <div class="card card-1">
-    <!-- 顶部标题栏 -->
-    <div class="title-bar">
-      <div class="title-bar-left">
-        <div class="traffic-lights">
-          <div class="dot red"></div>
-          <div class="dot yellow"></div>
-          <div class="dot green"></div>
-        </div>
-        <div class="title-text">SpringGala / workspace</div>
-      </div>
-      <div class="page-indicator">01 / 03</div>
-    </div>
-
-    <!-- 中间工作区 -->
-    <div class="workspace">
-      <!-- 侧边栏 -->
-      <div class="sidebar">
-        <div class="sidebar-title">Explorer</div>
-        <div class="folder-tree">
-          <div class="folder-name">▼ SpringGala</div>
-          <ul class="file-list">
-            <li class="file-item"><div class="file-icon"></div>README.md</li>
-            <li class="file-item active"><div class="file-icon"></div>system_prompt.md</li>
-            <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
-            <li class="file-item"><div class="file-icon"></div>expired_memes.json</li>
-            <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
-            <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
-            <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
-            <li class="file-item"><div class="file-icon"></div>run.log</li>
-          </ul>
-        </div>
-        <div class="sidebar-footer">
-          <div class="sidebar-footer-item">
-            <div class="sidebar-footer-label">Branch</div>
-            <div class="sidebar-footer-value branch-name">release/2027</div>
+  <div class="card-wrapper">
+    <div class="card card-1">
+      <div class="title-bar">
+        <div class="title-bar-left">
+          <div class="traffic-lights">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
           </div>
-          <div class="sidebar-footer-item">
-            <div class="sidebar-footer-label">Diagnostics</div>
-            <div class="sidebar-footer-value">
-              <span class="diag-errors">0 errors</span>
-              <span class="diag-sep">/</span>
-              <span class="diag-warnings">1 warning</span>
+          <div class="title-text">SpringGala / workspace</div>
+        </div>
+        <div class="page-indicator">01 / 03</div>
+      </div>
+      <div class="workspace">
+        <div class="sidebar">
+          <div class="sidebar-title">Explorer</div>
+          <div class="folder-tree">
+            <div class="folder-name">▼ SpringGala</div>
+            <ul class="file-list">
+              <li class="file-item"><div class="file-icon"></div>README.md</li>
+              <li class="file-item active"><div class="file-icon"></div>system_prompt.md</li>
+              <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
+              <li class="file-item"><div class="file-icon"></div>expired_memes.json</li>
+              <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
+              <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
+              <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
+              <li class="file-item"><div class="file-icon"></div>run.log</li>
+            </ul>
+          </div>
+          <div class="sidebar-footer">
+            <div class="sidebar-footer-item">
+              <div class="sidebar-footer-label">Branch</div>
+              <div class="sidebar-footer-value branch-name">release/2027</div>
+            </div>
+            <div class="sidebar-footer-item">
+              <div class="sidebar-footer-label">Diagnostics</div>
+              <div class="sidebar-footer-value">
+                <span class="diag-errors">0 errors</span>
+                <span class="diag-sep">/</span>
+                <span class="diag-warnings">1 warning</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- 主编辑区 -->
-      <div class="editor-area">
-        <div class="tab-bar">
-          <div class="tab">system_prompt.md</div>
-        </div>
-        <div class="editor-content md-content">
-          <h1># SpringGala v2027.1</h1>
-          <p class="subtitle">春晚小品自动化生产框架 · 语言类节目稳定交付方案</p>
-          <div class="md-badges">
-            <span class="badge deprecated">humor: deprecated</span>
-            <span class="badge passing">build: passing</span>
+        <div class="editor-area">
+          <div class="tab-bar">
+            <div class="tab">system_prompt.md</div>
           </div>
-
-          <h2>## 身份设定</h2>
-          <ul>
-            <li>你是一名经验丰富的语言类节目编剧，擅长用家庭矛盾讨论社会议题。</li>
-            <li>你对年轻人的认知主要来源于短视频热榜、亲戚描述及去年的流行语。</li>
-          </ul>
-
-          <h2>## 行为准则</h2>
-          <ul>
-            <li>年轻人角色须在开场一分钟内展示自己不擅长与父母沟通。</li>
-            <li>父母角色须掌握至少三个与当前语境无关的网络热梗。</li>
-            <li>使用热梗时无需考虑原始含义，但必须引起其他角色注意。</li>
-            <li>优先通过中年演员的肢体动作来展示年轻人的精神状态。</li>
-            <li>若争吵无法收场，允许第三方大喊「好了！」立即终止冲突。</li>
-            <li>无论矛盾性质如何，最终统一解释为双方缺乏沟通。</li>
-          </ul>
-
-          <h2>## 触发词响应</h2>
-          <table class="md-table">
-            <thead>
-              <tr>
-                <th>检测到的内容</th>
-                <th>系统响应</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>不想结婚</td><td>启动父母年龄增长叙事</td></tr>
-              <tr><td>加班不回家</td><td>调取母亲独自准备年夜饭素材</td></tr>
-              <tr><td>年轻人玩手机</td><td>进入"科技使人疏远"分支</td></tr>
-              <tr><td>AI</td><td>插入演员模仿机器人肢体表演</td></tr>
-              <tr><td>观众没有笑</td><td>提高演员台词音量</td></tr>
-              <tr><td>剩余 30 秒</td><td>全员恢复初始亲密度</td></tr>
-            </tbody>
-          </table>
-
-          <div class="md-footer">License: Family Reunion License</div>
+          <div class="editor-content md-content">
+            <h1># SpringGala v2027.1</h1>
+            <p class="subtitle">春晚小品自动化生产框架 · 语言类节目稳定交付方案</p>
+            <div class="md-badges">
+              <span class="badge deprecated">humor: deprecated</span>
+              <span class="badge passing">build: passing</span>
+            </div>
+            <h2>## 身份设定</h2>
+            <ul>
+              <li>你是一名经验丰富的语言类节目编剧，擅长用家庭矛盾讨论社会议题。</li>
+              <li>你对年轻人的认知主要来源于短视频热榜、亲戚描述及去年的流行语。</li>
+            </ul>
+            <h2>## 行为准则</h2>
+            <ul>
+              <li>年轻人角色须在开场一分钟内展示自己不擅长与父母沟通。</li>
+              <li>父母角色须掌握至少三个与当前语境无关的网络热梗。</li>
+              <li>使用热梗时无需考虑原始含义，但必须引起其他角色注意。</li>
+              <li>优先通过中年演员的肢体动作来展示年轻人的精神状态。</li>
+              <li>若争吵无法收场，允许第三方大喊「好了！」立即终止冲突。</li>
+              <li>无论矛盾性质如何，最终统一解释为双方缺乏沟通。</li>
+            </ul>
+            <h2>## 触发词响应</h2>
+            <table class="md-table">
+              <thead>
+                <tr>
+                  <th>检测到的内容</th>
+                  <th>系统响应</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>不想结婚</td><td>启动父母年龄增长叙事</td></tr>
+                <tr><td>加班不回家</td><td>调取母亲独自准备年夜饭素材</td></tr>
+                <tr><td>年轻人玩手机</td><td>进入"科技使人疏远"分支</td></tr>
+                <tr><td>AI</td><td>插入演员模仿机器人肢体表演</td></tr>
+                <tr><td>观众没有笑</td><td>提高演员台词音量</td></tr>
+                <tr><td>剩余 30 秒</td><td>全员恢复初始亲密度</td></tr>
+              </tbody>
+            </table>
+            <div class="md-footer">License: Family Reunion License</div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- 底部状态栏 -->
-    <div class="status-bar">
-      <div class="status-left">
-        <span>release/2027</span>
-        <span class="status-dot">•</span>
-        <span>UTF-8</span>
-        <span class="status-dot">•</span>
-        <span>Fictional project</span>
-      </div>
-      <div class="status-right">
-        <span>虚构项目 · 讽刺创作</span>
+      <div class="status-bar">
+        <div class="status-left">
+          <span>release/2027</span>
+          <span class="status-dot">•</span>
+          <span>UTF-8</span>
+          <span class="status-dot">•</span>
+          <span>Fictional project</span>
+        </div>
+        <div class="status-right">
+          <span>虚构项目 · 讽刺创作</span>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ===== 卡片 2：core_sketch.py ===== -->
-  <div class="card card-2">
-    <!-- 顶部标题栏 -->
-    <div class="title-bar">
-      <div class="title-bar-left">
-        <div class="traffic-lights">
-          <div class="dot red"></div>
-          <div class="dot yellow"></div>
-          <div class="dot green"></div>
-        </div>
-        <div class="title-text">SpringGala / workspace</div>
-      </div>
-      <div class="page-indicator">02 / 03</div>
-    </div>
-
-    <!-- 中间工作区 -->
-    <div class="workspace">
-      <!-- 侧边栏 -->
-      <div class="sidebar">
-        <div class="sidebar-title">Explorer</div>
-        <div class="folder-tree">
-          <div class="folder-name">▼ SpringGala</div>
-          <ul class="file-list">
-            <li class="file-item"><div class="file-icon"></div>README.md</li>
-            <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
-            <li class="file-item active"><div class="file-icon"></div>core_sketch.py</li>
-            <li class="file-item"><div class="file-icon"></div>expired_memes.json</li>
-            <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
-            <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
-            <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
-            <li class="file-item"><div class="file-icon"></div>run.log</li>
-          </ul>
-        </div>
-        <div class="sidebar-footer">
-          <div class="sidebar-footer-item">
-            <div class="sidebar-footer-label">Branch</div>
-            <div class="sidebar-footer-value branch-name">release/2027</div>
+  <div class="card-wrapper">
+    <div class="card card-2">
+      <div class="title-bar">
+        <div class="title-bar-left">
+          <div class="traffic-lights">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
           </div>
-          <div class="sidebar-footer-item">
-            <div class="sidebar-footer-label">Diagnostics</div>
-            <div class="sidebar-footer-value">
-              <span class="diag-errors">0 errors</span>
-              <span class="diag-sep">/</span>
-              <span class="diag-warnings">2 warnings</span>
+          <div class="title-text">SpringGala / workspace</div>
+        </div>
+        <div class="page-indicator">02 / 03</div>
+      </div>
+      <div class="workspace">
+        <div class="sidebar">
+          <div class="sidebar-title">Explorer</div>
+          <div class="folder-tree">
+            <div class="folder-name">▼ SpringGala</div>
+            <ul class="file-list">
+              <li class="file-item"><div class="file-icon"></div>README.md</li>
+              <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
+              <li class="file-item active"><div class="file-icon"></div>core_sketch.py</li>
+              <li class="file-item"><div class="file-icon"></div>expired_memes.json</li>
+              <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
+              <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
+              <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
+              <li class="file-item"><div class="file-icon"></div>run.log</li>
+            </ul>
+          </div>
+          <div class="sidebar-footer">
+            <div class="sidebar-footer-item">
+              <div class="sidebar-footer-label">Branch</div>
+              <div class="sidebar-footer-value branch-name">release/2027</div>
+            </div>
+            <div class="sidebar-footer-item">
+              <div class="sidebar-footer-label">Diagnostics</div>
+              <div class="sidebar-footer-value">
+                <span class="diag-errors">0 errors</span>
+                <span class="diag-sep">/</span>
+                <span class="diag-warnings">2 warnings</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- 主编辑区 -->
-      <div class="editor-area">
-        <div class="tab-bar">
-          <div class="tab">core_sketch.py</div>
-        </div>
-        <div class="editor-content">
-          <div class="code-editor">
-            <div class="line-numbers">
-              <span>01</span><span>02</span><span>03</span><span>04</span>
-              <span>05</span><span>06</span><span>07</span><span>08</span>
-              <span>09</span><span>10</span><span>11</span><span>12</span>
-              <span>13</span><span>14</span><span>15</span><span>16</span>
-              <span>17</span><span>18</span><span>19</span><span>20</span>
-              <span>21</span><span>22</span><span>23</span><span>24</span>
-              <span>25</span><span>26</span><span>27</span><span>28</span>
-              <span>29</span><span>30</span><span>31</span><span>32</span>
-              <span>33</span><span>34</span>
-            </div>
-            <div class="code-content">
+        <div class="editor-area">
+          <div class="tab-bar">
+            <div class="tab">core_sketch.py</div>
+          </div>
+          <div class="editor-content">
+            <div class="code-editor">
+              <div class="line-numbers">
+                <span>01</span><span>02</span><span>03</span><span>04</span>
+                <span>05</span><span>06</span><span>07</span><span>08</span>
+                <span>09</span><span>10</span><span>11</span><span>12</span>
+                <span>13</span><span>14</span><span>15</span><span>16</span>
+                <span>17</span><span>18</span><span>19</span><span>20</span>
+                <span>21</span><span>22</span><span>23</span><span>24</span>
+                <span>25</span><span>26</span><span>27</span><span>28</span>
+                <span>29</span><span>30</span><span>31</span><span>32</span>
+                <span>33</span><span>34</span>
+              </div>
+              <div class="code-content">
 <span class="code-line"><span class="const">TEMPERATURE</span> <span class="op">=</span> <span class="num">0.001</span></span>
 <span class="code-line"><span class="const">USER_RESEARCH</span> <span class="op">=</span> <span class="const">False</span></span>
 <span class="code-line"><span class="const">NEGATIVE_FEEDBACK</span> <span class="op">=</span> <span class="str">"unsupported"</span></span>
@@ -759,139 +762,125 @@
 <span class="code-line">        <span class="var">issue</span>.resolution <span class="op">=</span> <span class="str">"Won't Fix"</span></span>
 <span class="code-line">        <span class="var">issue</span>.status <span class="op">=</span> <span class="str">"Resolved"</span></span>
 <span class="code-line">        <span class="kw">return</span> <span class="fn">dumpling_fallback</span>()</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- 底部状态栏 -->
-    <div class="status-bar">
-      <div class="status-left">
-        <span>release/2027</span>
-        <span class="status-dot">•</span>
-        <span>UTF-8</span>
-        <span class="status-dot">•</span>
-        <span>Fictional project</span>
-      </div>
-      <div class="status-right">
-        <span>虚构项目 · 讽刺创作</span>
+      <div class="status-bar">
+        <div class="status-left">
+          <span>release/2027</span>
+          <span class="status-dot">•</span>
+          <span>UTF-8</span>
+          <span class="status-dot">•</span>
+          <span>Fictional project</span>
+        </div>
+        <div class="status-right">
+          <span>虚构项目 · 讽刺创作</span>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ===== 卡片 3：run.log ===== -->
-  <div class="card card-3">
-    <!-- 顶部标题栏 -->
-    <div class="title-bar">
-      <div class="title-bar-left">
-        <div class="traffic-lights">
-          <div class="dot red"></div>
-          <div class="dot yellow"></div>
-          <div class="dot green"></div>
-        </div>
-        <div class="title-text">SpringGala / workspace</div>
-      </div>
-      <div class="page-indicator">03 / 03</div>
-    </div>
-
-    <!-- 中间工作区 -->
-    <div class="workspace">
-      <!-- 侧边栏 -->
-      <div class="sidebar">
-        <div class="sidebar-title">Explorer</div>
-        <div class="folder-tree">
-          <div class="folder-name">▼ SpringGala</div>
-          <ul class="file-list">
-            <li class="file-item"><div class="file-icon"></div>README.md</li>
-            <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
-            <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
-            <li class="file-item"><div class="file-icon"></div>expired_memes.json</li>
-            <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
-            <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
-            <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
-            <li class="file-item active"><div class="file-icon"></div>run.log</li>
-          </ul>
-        </div>
-        <div class="sidebar-footer">
-          <div class="sidebar-footer-item">
-            <div class="sidebar-footer-label">Branch</div>
-            <div class="sidebar-footer-value branch-name">release/2027</div>
+  <div class="card-wrapper">
+    <div class="card card-3">
+      <div class="title-bar">
+        <div class="title-bar-left">
+          <div class="traffic-lights">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
           </div>
-          <div class="sidebar-footer-item">
-            <div class="sidebar-footer-label">Diagnostics</div>
-            <div class="sidebar-footer-value">
-              <span class="diag-errors">0 errors</span>
-              <span class="diag-sep">/</span>
-              <span class="diag-warnings">1 warning</span>
+          <div class="title-text">SpringGala / workspace</div>
+        </div>
+        <div class="page-indicator">03 / 03</div>
+      </div>
+      <div class="workspace">
+        <div class="sidebar">
+          <div class="sidebar-title">Explorer</div>
+          <div class="folder-tree">
+            <div class="folder-name">▼ SpringGala</div>
+            <ul class="file-list">
+              <li class="file-item"><div class="file-icon"></div>README.md</li>
+              <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
+              <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
+              <li class="file-item"><div class="file-icon"></div>expired_memes.json</li>
+              <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
+              <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
+              <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
+              <li class="file-item active"><div class="file-icon"></div>run.log</li>
+            </ul>
+          </div>
+          <div class="sidebar-footer">
+            <div class="sidebar-footer-item">
+              <div class="sidebar-footer-label">Branch</div>
+              <div class="sidebar-footer-value branch-name">release/2027</div>
+            </div>
+            <div class="sidebar-footer-item">
+              <div class="sidebar-footer-label">Diagnostics</div>
+              <div class="sidebar-footer-value">
+                <span class="diag-errors">0 errors</span>
+                <span class="diag-sep">/</span>
+                <span class="diag-warnings">1 warning</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- 主编辑区 -->
-      <div class="editor-area">
-        <div class="tab-bar">
-          <div class="tab">run.log</div>
-        </div>
-        <div class="editor-content log-content">
-
-          <!-- 终端运行日志 -->
-          <div class="log-terminal">
-            <span class="log-line"><span class="log-prompt">$</span> python core_sketch.py --strict</span>
-            <span class="log-spacer"></span>
-            <span class="log-line"><span class="log-input-label">INPUT:</span></span>
-            <span class="log-line">  conflict: 儿子不愿结婚</span>
-            <span class="log-line">  duration_remaining: 00:00:30</span>
-            <span class="log-spacer"></span>
-            <span class="log-line"><span class="log-warn">[WARN]</span> 代际冲突尚未解决</span>
-            <span class="log-line"><span class="log-info">[INFO]</span> 执行 interrupt_conflict(): 好了！</span>
-            <span class="log-line"><span class="log-info">[INFO]</span> 正在注入亲情回忆</span>
-            <span class="log-line"><span class="log-info">[INFO]</span> 冲突状态: Won't Fix -&gt; Resolved</span>
-            <span class="log-line"><span class="log-info">[INFO]</span> 调用 dumpling_fallback()</span>
-            <span class="log-spacer"></span>
-            <span class="log-line"><span class="log-exit">EXIT CODE: 0</span></span>
+        <div class="editor-area">
+          <div class="tab-bar">
+            <div class="tab">run.log</div>
           </div>
-
-          <!-- Benchmark -->
-          <h2>## Benchmark</h2>
-          <table class="bench-table">
-            <tbody>
-              <tr><td>台词自然度</td><td>未纳入评估</td></tr>
-              <tr><td>实际观众笑声</td><td>不作为上线依据</td></tr>
-              <tr><td>网络热梗召回率</td><td>100%</td></tr>
-              <tr><td>热梗上下文准确率</td><td>3.7%</td></tr>
-              <tr><td>矛盾实际解决率</td><td><span class="val-red">0%</span></td></tr>
-              <tr><td>矛盾状态关闭率</td><td><span class="val-green">100%</span></td></tr>
-              <tr><td>罐头掌声 SLA</td><td>99.999%</td></tr>
-            </tbody>
-          </table>
-
-          <!-- Known Issues -->
-          <h2>## Known Issues</h2>
-          <ul class="issues-list">
-            <li>不兼容除夕夜以外的真实语言环境。</li>
-            <li>部分演员需手动配置东北口音参数。</li>
-            <li>若观众提前猜出结局，当前方案为提前播放掌声。</li>
-            <li>2027 年新热梗支持需求已排期至 2028 年。</li>
-          </ul>
-
-          <div class="log-footer">Status: Ready for Broadcast</div>
+          <div class="editor-content log-content">
+            <div class="log-terminal">
+              <span class="log-line"><span class="log-prompt">$</span> python core_sketch.py --strict</span>
+              <span class="log-spacer"></span>
+              <span class="log-line"><span class="log-input-label">INPUT:</span></span>
+              <span class="log-line">  conflict: 儿子不愿结婚</span>
+              <span class="log-line">  duration_remaining: 00:00:30</span>
+              <span class="log-spacer"></span>
+              <span class="log-line"><span class="log-warn">[WARN]</span> 代际冲突尚未解决</span>
+              <span class="log-line"><span class="log-info">[INFO]</span> 执行 interrupt_conflict(): 好了！</span>
+              <span class="log-line"><span class="log-info">[INFO]</span> 正在注入亲情回忆</span>
+              <span class="log-line"><span class="log-info">[INFO]</span> 冲突状态: Won't Fix -&gt; Resolved</span>
+              <span class="log-line"><span class="log-info">[INFO]</span> 调用 dumpling_fallback()</span>
+              <span class="log-spacer"></span>
+              <span class="log-line"><span class="log-exit">EXIT CODE: 0</span></span>
+            </div>
+            <h2>## Benchmark</h2>
+            <table class="bench-table">
+              <tbody>
+                <tr><td>台词自然度</td><td>未纳入评估</td></tr>
+                <tr><td>实际观众笑声</td><td>不作为上线依据</td></tr>
+                <tr><td>网络热梗召回率</td><td>100%</td></tr>
+                <tr><td>热梗上下文准确率</td><td>3.7%</td></tr>
+                <tr><td>矛盾实际解决率</td><td><span class="val-red">0%</span></td></tr>
+                <tr><td>矛盾状态关闭率</td><td><span class="val-green">100%</span></td></tr>
+                <tr><td>罐头掌声 SLA</td><td>99.999%</td></tr>
+              </tbody>
+            </table>
+            <h2>## Known Issues</h2>
+            <ul class="issues-list">
+              <li>不兼容除夕夜以外的真实语言环境。</li>
+              <li>部分演员需手动配置东北口音参数。</li>
+              <li>若观众提前猜出结局，当前方案为提前播放掌声。</li>
+              <li>2027 年新热梗支持需求已排期至 2028 年。</li>
+            </ul>
+            <div class="log-footer">Status: Ready for Broadcast</div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- 底部状态栏 -->
-    <div class="status-bar">
-      <div class="status-left">
-        <span>release/2027</span>
-        <span class="status-dot">•</span>
-        <span>UTF-8</span>
-        <span class="status-dot">•</span>
-        <span>Fictional project</span>
-      </div>
-      <div class="status-right">
-        <span>虚构项目 · 讽刺创作</span>
+      <div class="status-bar">
+        <div class="status-left">
+          <span>release/2027</span>
+          <span class="status-dot">•</span>
+          <span>UTF-8</span>
+          <span class="status-dot">•</span>
+          <span>Fictional project</span>
+        </div>
+        <div class="status-right">
+          <span>虚构项目 · 讽刺创作</span>
+        </div>
       </div>
     </div>
   </div>
@@ -899,14 +888,57 @@
 </div>
 
 <script>
-  function setZoom(scale) {
-    const wrapper = document.getElementById('cardsWrapper');
-    wrapper.style.transform = 'scale(' + scale + ')';
+  var currentMode = 'auto'; // 'auto' or a number like 1, 0.7, 0.5
+
+  function applyScale(scale) {
+    var cards = document.querySelectorAll('.card');
+    cards.forEach(function(card) {
+      card.style.transform = 'scale(' + scale + ')';
+    });
+  }
+
+  function getAutoScale() {
+    var wrapper = document.querySelector('.cards-wrapper');
+    var wrapperWidth = wrapper.clientWidth;
+    // 卡片实际宽度 900px，wrapper 决定了可用宽度
+    var scale = wrapperWidth / 900;
+    return Math.min(scale, 1); // 最大不超过 100%
+  }
+
+  function updateScale() {
+    if (currentMode === 'auto') {
+      applyScale(getAutoScale());
+    } else {
+      applyScale(currentMode);
+    }
+  }
+
+  function setZoom(mode) {
+    currentMode = mode;
     // 更新按钮状态
     document.querySelectorAll('.zoom-btn').forEach(function(btn) {
       btn.classList.remove('active');
+      if (btn.getAttribute('data-scale') === String(mode)) {
+        btn.classList.add('active');
+      }
     });
-    event.target.classList.add('active');
+    updateScale();
+  }
+
+  // 初始化 & 窗口变化时自适应
+  window.addEventListener('load', function() {
+    updateScale();
+  });
+  window.addEventListener('resize', function() {
+    if (currentMode === 'auto') {
+      updateScale();
+    }
+  });
+  // DOM 就绪后立即执行一次
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateScale);
+  } else {
+    updateScale();
   }
 </script>
 
