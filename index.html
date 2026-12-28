@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SpringGala v2027.1 - VS Code 讽刺长图</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -608,6 +608,81 @@
     margin-top: 12px;
   }
 
+
+  /* Screenshot-friendly responsive layout: real reflow, never shrink the artwork. */
+  body { padding: 24px 12px 32px; }
+  .cards-wrapper { gap: 24px; }
+  .card-wrapper { height: auto; }
+  .card { width: 100%; position: relative; left: auto; top: auto; transform: none; box-shadow: 0 12px 32px rgba(0,0,0,.28); }
+  .workspace { overflow: visible; }
+  .sidebar { width: 208px; }
+  .file-item { font-size: 12px; padding: 5px 10px; gap: 6px; overflow-wrap: anywhere; cursor: default; }
+  .file-icon { width: 10px; height: 12px; }
+  .editor-content { overflow: visible; }
+  .split-editor { flex-direction: column; height: auto; }
+  .split-divider { width: 100%; height: 1px; }
+  .pane-content { padding: 18px 24px; }
+  .code-editor { display: block; }
+  .code-content { white-space: normal; overflow: visible; }
+  .code-row { display: grid; grid-template-columns: 2.3em minmax(0,1fr); align-items: start; }
+  .code-row-num { color: var(--text-muted); font-size: .9em; text-align: right; padding-right: .8em; user-select: none; }
+  .code-row-src { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; min-height: 1.65em; }
+  .yaml-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cmt, .yc { color: var(--text-muted); }
+  .md-table, .bench-table { table-layout: fixed; }
+  .md-table th:first-child { width: 36%; }
+  .md-table td, .bench-table td, .md-table th { overflow-wrap: anywhere; }
+  .log-line { overflow-wrap: anywhere; }
+  .md-content code { white-space: nowrap; }
+  .status-bar { height: auto; min-height: 34px; gap: 8px; flex-wrap: wrap; padding-block: 8px; }
+  @media (max-width: 720px) {
+    body { padding: 6px 5px 14px; }
+    .cards-wrapper { gap: 14px; }
+    .card { border-radius: 8px; box-shadow: none; border: 1px solid var(--border-soft); }
+    .title-bar { height: 36px; padding: 0 10px; }
+    .title-bar-left { gap: 8px; min-width: 0; }
+    .traffic-lights { gap: 4px; }
+    .dot { width: 8px; height: 8px; }
+    .title-text, .page-indicator { font-size: 11px; }
+    .workspace { flex-direction: column; }
+    .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--border-color); padding: 9px 10px 7px; }
+    .sidebar-title { font-size: 9px; padding: 0 0 4px; }
+    .folder-name { font-size: 11px; padding: 0 0 5px; }
+    .file-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 5px; }
+    .file-item { font-size: 11.5px; padding: 3px 4px; gap: 5px; border-radius: 3px; min-width: 0; }
+    .file-item.long-name { grid-column: 1 / -1; }
+    .file-icon { width: 8px; height: 10px; }
+    .file-icon::before { width: 3px; height: 3px; }
+    .sidebar-footer { display: none; }
+    .tab-bar { height: 30px; }
+    .tab, .tab-split { height: 29px; padding: 0 12px; font-size: 12px; line-height: normal; }
+    .editor-content { padding: 14px 12px 16px; }
+    .frontmatter { font-size: 12px; margin-bottom: 12px; padding: 7px 10px; }
+    .hero-title { margin-bottom: 14px; }
+    .hero-green { font-size: clamp(25px, 7.2vw, 34px); line-height: 1.2; margin-bottom: 5px; }
+    .hero-white { font-size: clamp(20px, 5.5vw, 26px); line-height: 1.35; text-wrap: balance; }
+    .md-content h2, .log-content h2 { font-size: 17px; margin: 15px 0 7px; }
+    .md-content li, .issues-list li { font-size: 16px; line-height: 1.65; padding-left: 13px; margin-bottom: 4px; }
+    .md-content code { font-size: .85em; padding: 1px 3px; }
+    .md-table, .bench-table { font-size: 13.5px; line-height: 1.5; }
+    .md-table th, .md-table td, .bench-table td { padding: 7px 8px; }
+    .example-box { font-size: 14px; padding: 9px 10px; line-height: 1.7; }
+    .example-line { margin-bottom: 5px; }
+    .pane-content { padding: 12px 10px; }
+    .split-code { font-size: 12.5px; line-height: 1.65; }
+    .yaml-content { font-size: 13px; line-height: 1.65; }
+    .log-terminal { padding: 12px 10px; font-size: 12.5px; line-height: 1.65; }
+    .md-footer, .log-footer { font-size: 11px; }
+    .status-bar { font-size: 10px; padding: 7px 9px; min-height: 29px; gap: 4px; }
+    .status-left, .status-right { gap: 4px; }
+    .status-left > :nth-child(4), .status-left > :nth-child(5) { display: none; }
+  }
+  @media print {
+    body { padding: 0; }
+    .cards-wrapper { gap: 12px; }
+    .card { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
 </style>
 </head>
 <body>
@@ -637,7 +712,8 @@
               <li class="file-item"><div class="file-icon"></div>README.md</li>
               <li class="file-item active"><div class="file-icon"></div>system_prompt.md</li>
               <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
-              <li class="file-item"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
+              <li class="file-item"><div class="file-icon"></div>config.yaml</li>
+              <li class="file-item long-name"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
               <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
               <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
               <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
@@ -699,7 +775,7 @@
             <ul>
               <li>禁止年轻人角色完整解释自身处境，以免实际矛盾影响大团圆模块的正常运行。</li>
               <li>禁止在未达成"大团圆和解"的情况下提前结束剧情。</li>
-              <li>禁止剧终时桌面上没有出现饺子或汤圆。</li>
+              <li>禁止剧终时桌面上没有出现饺子。</li>
             </ul>
 
             <h2>## 触发词响应</h2>
@@ -772,7 +848,8 @@
               <li class="file-item"><div class="file-icon"></div>README.md</li>
               <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
               <li class="file-item active"><div class="file-icon"></div>core_sketch.py</li>
-              <li class="file-item"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
+              <li class="file-item active"><div class="file-icon"></div>config.yaml</li>
+              <li class="file-item long-name"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
               <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
               <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
               <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
@@ -803,49 +880,29 @@
               </div>
               <div class="editor-content pane-content">
                 <div class="code-editor split-code">
-                  <div class="line-numbers">01
-02
-03
-04
-05
-06
-07
-08
-09
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20</div>
-                  <div class="code-content"><span class="const">TEMPERATURE</span> <span class="tok">=</span> <span class="num">0.001</span>
-<span class="const">CORPUS</span> <span class="tok">=</span> <span class="str">"InternetMemes_2026_LTS.json"</span>
-
-<span class="dec">@app.exception_handler</span>(Exception)
-<span class="kw">def</span> <span class="fn">global_fallback</span>(err):
-    <span class="kw">return</span> <span class="fn">moral_elevation</span>()
-
-<span class="dec">@require_privilege</span>(<span class="str">"SYSTEM_ROOT"</span>)
-<span class="kw">def</span> <span class="fn">interrupt_conflict</span>():
-    <span class="fn">say</span>(<span class="str">"好了！"</span>)
-    <span class="cls">EventBus</span>.<span class="fn">clear_conflicts</span>()
-
-<span class="kw">def</span> <span class="fn">select_meme</span>(<span class="var">meme</span>):
-    <span class="kw">while</span> <span class="var">meme</span>.<span class="fn">is_still_funny</span>():
-        <span class="fn">sleep</span>(days=<span class="num">30</span>)  <span class="cmt"># 代差保护</span>
-    <span class="kw">return</span> <span class="var">meme</span>.<span class="fn">strip_context</span>()
-
-<span class="dec">@force_reconcile</span>(last_sec=<span class="num">30</span>)
-<span class="kw">def</span> <span class="fn">close_conflict</span>(<span class="var">issue</span>):
-    <span class="fn">interrupt_conflict</span>()
-    <span class="var">issue</span>.resolution <span class="tok">=</span> <span class="str">"Won't Fix"</span>
-    <span class="var">issue</span>.status <span class="tok">=</span> <span class="str">"Resolved"</span>
-    <span class="kw">return</span> <span class="fn">dumpling_fallback</span>()</div>
+                  <div class="code-content"><div class="code-row"><span class="code-row-num" aria-hidden="true">01</span><div class="code-row-src"><span class="const">TEMPERATURE</span> <span class="tok">=</span> <span class="num">0.001</span></div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">02</span><div class="code-row-src"><span class="const">CORPUS</span> <span class="tok">=</span> <span class="str">"InternetMemes_2026_LTS.json"</span></div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">03</span><div class="code-row-src">&nbsp;</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">04</span><div class="code-row-src"><span class="dec">@app.exception_handler</span>(Exception)</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">05</span><div class="code-row-src"><span class="kw">def</span> <span class="fn">global_fallback</span>(err):</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">06</span><div class="code-row-src">    <span class="kw">return</span> <span class="fn">moral_elevation</span>()</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">07</span><div class="code-row-src">&nbsp;</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">08</span><div class="code-row-src"><span class="dec">@require_privilege</span>(<span class="str">"SYSTEM_ROOT"</span>)</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">09</span><div class="code-row-src"><span class="kw">def</span> <span class="fn">interrupt_conflict</span>():</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">10</span><div class="code-row-src">    <span class="fn">say</span>(<span class="str">"好了！"</span>)</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">11</span><div class="code-row-src">    <span class="cls">EventBus</span>.<span class="fn">clear_conflicts</span>()</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">12</span><div class="code-row-src">&nbsp;</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">13</span><div class="code-row-src"><span class="kw">def</span> <span class="fn">select_meme</span>(<span class="var">meme</span>):</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">14</span><div class="code-row-src">    <span class="kw">while</span> <span class="var">meme</span>.<span class="fn">is_still_funny</span>():</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">15</span><div class="code-row-src">        <span class="fn">sleep</span>(days=<span class="num">30</span>)  <span class="cmt"># 代差保护</span></div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">16</span><div class="code-row-src">    <span class="kw">return</span> <span class="var">meme</span>.<span class="fn">strip_context</span>()</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">17</span><div class="code-row-src">&nbsp;</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">18</span><div class="code-row-src"><span class="dec">@force_reconcile</span>(last_sec=<span class="num">30</span>)</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">19</span><div class="code-row-src"><span class="kw">def</span> <span class="fn">close_conflict</span>(<span class="var">issue</span>):</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">20</span><div class="code-row-src">    <span class="fn">interrupt_conflict</span>()</div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">21</span><div class="code-row-src">    <span class="var">issue</span>.resolution <span class="tok">=</span> <span class="str">"Won't Fix"</span></div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">22</span><div class="code-row-src">    <span class="var">issue</span>.status <span class="tok">=</span> <span class="str">"Resolved"</span></div></div>
+<div class="code-row"><span class="code-row-num" aria-hidden="true">23</span><div class="code-row-src">    <span class="kw">return</span> <span class="fn">dumpling_fallback</span>()</div></div></div>
                 </div>
               </div>
             </div>
@@ -857,19 +914,12 @@
                 <div class="tab tab-split">config.yaml</div>
               </div>
               <div class="editor-content pane-content">
-                <div class="yaml-content">
-<span class="yc"># 角色设定</span>
+                <div class="yaml-content"><span class="yc"># 角色设定</span>
 <span class="yk">young_actor:</span>
 <span class="yk2">actual_age:</span> <span class="yv">48</span>
 <span class="yk2">character_age:</span> <span class="yv">25</span>
 <span class="yk2">vocab_version:</span> <span class="yv">2026</span>
 <span class="yk2">can_explain:</span> <span class="yv">false</span>
-
-<span class="yc"># 冲突配置</span>
-<span class="yk">family_conflict:</span>
-<span class="yk2">max_duration:</span> <span class="yv">600s</span>
-<span class="yk2">resolution:</span> <span class="ys">包饺子</span>
-<span class="yk2">actual_fix:</span> <span class="yv">false</span>
 
 <span class="yc"># 舞台设置</span>
 <span class="yk">audience:</span>
@@ -882,8 +932,7 @@
 <span class="yk2">手机:</span> <span class="ys">科技使人疏远</span>
 <span class="yk2">老照片:</span> <span class="ys">强制回忆杀</span>
 <span class="yk2">白头发:</span> <span class="ys">父母正在老去</span>
-<span class="yk2">饺子:</span> <span class="ys">解决所有问题</span>
-                </div>
+<span class="yk2">饺子:</span> <span class="ys">解决所有问题</span></div>
               </div>
             </div>
           </div>
@@ -927,7 +976,8 @@
               <li class="file-item"><div class="file-icon"></div>README.md</li>
               <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
               <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
-              <li class="file-item"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
+              <li class="file-item"><div class="file-icon"></div>config.yaml</li>
+              <li class="file-item long-name"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
               <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
               <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
               <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
@@ -1009,35 +1059,8 @@
 
 </div>
 
-<script>
-  function getScale() {
-    var wrapper = document.querySelector('.cards-wrapper');
-    var wrapperWidth = wrapper.clientWidth;
-    var scale = wrapperWidth / 900;
-    return Math.min(scale, 1);
-  }
 
-  function updateLayout() {
-    var scale = getScale();
-    var cards = document.querySelectorAll('.card');
-    var wrappers = document.querySelectorAll('.card-wrapper');
-    cards.forEach(function(card, i) {
-      card.style.transform = 'scale(' + scale + ')';
-      // 让 wrapper 高度 = 卡片实际内容高度 × 缩放比例
-      if (wrappers[i]) {
-        wrappers[i].style.height = (card.scrollHeight * scale) + 'px';
-      }
-    });
-  }
-
-  window.addEventListener('load', updateLayout);
-  window.addEventListener('resize', updateLayout);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateLayout);
-  } else {
-    updateLayout();
-  }
-</script>
 
 </body>
 </html>
+
