@@ -9,31 +9,31 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    /* ===== 浅色 / 白底主题 ===== */
-    --bg-canvas: #f0f2f5;
-    --bg-sidebar: #f3f4f6;
-    --bg-editor: #ffffff;
-    --bg-tab-active: #ffffff;
-    --bg-statusbar: #f3f4f6;
-    --border-color: #e5e7eb;
-    --border-soft: #e5e7eb;
-    --text-main: #2c313a;
-    --text-bright: #1a1d23;
-    --text-muted: #6b7280;
-    --text-dim: #4b5563;
-    --green: #2ea043;
-    --blue: #0969da;
-    --purple: #8250df;
-    --orange: #bc4c00;
-    --yellow: #9a6700;
-    --cyan: #0550ae;
-    --red: #cf222e;
-    --comment: #6b7280;
+    /* ===== 深色主题 ===== */
+    --bg-canvas: #0f1115;
+    --bg-sidebar: #181c24;
+    --bg-editor: #21252e;
+    --bg-tab-active: #21252e;
+    --bg-statusbar: #181c24;
+    --border-color: #2a2f3a;
+    --border-soft: #3a3f4b;
+    --text-main: #c9d1d9;
+    --text-bright: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #9ba1ad;
+    --green: #98c379;
+    --blue: #61afef;
+    --purple: #c678dd;
+    --orange: #e5a96f;
+    --yellow: #e5c07b;
+    --cyan: #56b6c2;
+    --red: #f08890;
+    --comment: #7d8590;
     --dot-red: #ff5f56;
     --dot-yellow: #ffbd2e;
     --dot-green: #27c93f;
-    --highlight-bg: #e8eaed;
-    --log-bg: #f6f8fa;
+    --highlight-bg: #2c313c;
+    --log-bg: #1b1f27;
   }
 
   body {
@@ -57,22 +57,20 @@
     align-items: center;
   }
 
-  /* ===== 卡片外层容器（控制布局尺寸） ===== */
+  /* ===== 卡片外层容器（控制布局尺寸，高度由 JS 动态设置） ===== */
   .card-wrapper {
     width: 100%;
     max-width: 900px;
-    aspect-ratio: 900 / 1200;
     position: relative;
   }
 
-  /* ===== 单张卡片（固定 900x1200，通过 transform 缩放） ===== */
+  /* ===== 单张卡片（固定宽度 900px，高度自适应内容，通过 transform 缩放） ===== */
   .card {
     width: 900px;
-    height: 1200px;
     background: var(--bg-editor);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.06);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
     display: flex;
     flex-direction: column;
     position: absolute;
@@ -129,20 +127,20 @@
 
   /* ===== 侧边栏 ===== */
   .sidebar {
-    width: 240px;
+    width: 180px;
     background: var(--bg-sidebar);
     border-right: 1px solid var(--border-color);
-    padding: 20px 0;
+    padding: 18px 0;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
   }
   .sidebar-title {
     color: var(--text-muted);
-    font-size: 12.5px;
-    letter-spacing: 1.2px;
+    font-size: 11px;
+    letter-spacing: 1px;
     font-weight: 600;
-    padding: 0 20px 14px;
+    padding: 0 14px 12px;
     text-transform: uppercase;
   }
   .folder-tree {
@@ -150,8 +148,8 @@
   }
   .folder-name {
     color: var(--text-bright);
-    font-size: 16px;
-    padding: 0 18px 10px;
+    font-size: 14px;
+    padding: 0 12px 8px;
     font-weight: 500;
   }
   .file-list {
@@ -160,10 +158,10 @@
   .file-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 7px 18px;
+    gap: 8px;
+    padding: 5px 12px;
     color: var(--text-main);
-    font-size: 15px;
+    font-size: 13px;
     cursor: pointer;
     transition: background 0.15s;
   }
@@ -175,8 +173,8 @@
     color: var(--text-bright);
   }
   .file-icon {
-    width: 14px;
-    height: 16px;
+    width: 12px;
+    height: 14px;
     border: 1px solid var(--text-muted);
     border-radius: 2px;
     flex-shrink: 0;
@@ -187,8 +185,8 @@
     position: absolute;
     top: 2px;
     right: -1px;
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
     border-top: 1px solid var(--text-muted);
     border-right: 1px solid var(--text-muted);
     background: var(--bg-sidebar);
@@ -201,27 +199,27 @@
   }
 
   .sidebar-footer {
-    padding: 16px 20px 0;
+    padding: 14px 14px 0;
     border-top: 1px solid var(--border-color);
     margin-top: auto;
   }
   .sidebar-footer-item {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .sidebar-footer-label {
     color: var(--text-muted);
-    font-size: 11.5px;
-    letter-spacing: 1px;
+    font-size: 10px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
   }
   .sidebar-footer-value {
-    font-size: 14px;
+    font-size: 12.5px;
   }
   .branch-name { color: var(--blue); }
   .diag-errors { color: var(--green); font-weight: 500; }
   .diag-warnings { color: var(--yellow); font-weight: 500; }
-  .diag-sep { color: var(--text-muted); margin: 0 5px; }
+  .diag-sep { color: var(--text-muted); margin: 0 4px; }
 
   /* ===== 主编辑区 ===== */
   .editor-area {
@@ -963,31 +961,32 @@
 </div>
 
 <script>
-  function applyScale(scale) {
-    var cards = document.querySelectorAll('.card');
-    cards.forEach(function(card) {
-      card.style.transform = 'scale(' + scale + ')';
-    });
-  }
-
-  function getAutoScale() {
+  function getScale() {
     var wrapper = document.querySelector('.cards-wrapper');
     var wrapperWidth = wrapper.clientWidth;
     var scale = wrapperWidth / 900;
     return Math.min(scale, 1);
   }
 
-  function updateScale() {
-    applyScale(getAutoScale());
+  function updateLayout() {
+    var scale = getScale();
+    var cards = document.querySelectorAll('.card');
+    var wrappers = document.querySelectorAll('.card-wrapper');
+    cards.forEach(function(card, i) {
+      card.style.transform = 'scale(' + scale + ')';
+      // 让 wrapper 高度 = 卡片实际内容高度 × 缩放比例
+      if (wrappers[i]) {
+        wrappers[i].style.height = (card.scrollHeight * scale) + 'px';
+      }
+    });
   }
 
-  // 初始化 & 窗口变化时自适应
-  window.addEventListener('load', updateScale);
-  window.addEventListener('resize', updateScale);
+  window.addEventListener('load', updateLayout);
+  window.addEventListener('resize', updateLayout);
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateScale);
+    document.addEventListener('DOMContentLoaded', updateLayout);
   } else {
-    updateScale();
+    updateLayout();
   }
 </script>
 
