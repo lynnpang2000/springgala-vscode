@@ -437,7 +437,58 @@
     font-weight: 700;
   }
 
-  /* ===== 代码编辑器样式（卡片2） ===== */
+  /* ===== 分屏编辑器（卡片2） ===== */
+  .split-editor {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+  }
+  .editor-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .split-divider {
+    width: 1px;
+    background: var(--border-color);
+    flex-shrink: 0;
+  }
+  .tab-split {
+    font-size: 14px;
+    padding: 0 12px;
+    height: 40px;
+    line-height: 38px;
+  }
+  .pane-content {
+    padding: 16px 14px;
+  }
+
+  /* 分屏下的代码编辑器 */
+  .split-code {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .split-code .line-numbers {
+    font-size: 15px;
+    padding-right: 12px;
+  }
+
+  /* YAML 配置内容 */
+  .yaml-content {
+    font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre;
+    color: #abb2bf;
+  }
+  .yc { color: #7d8590; }            /* 注释 */
+  .yk { color: #e06c75; }            /* 一级 key（红色） */
+  .yk2 { color: #61afef; padding-left: 2ch; }  /* 二级 key（蓝色） */
+  .yv { color: #d19a66; }            /* 值：数字/布尔（橙色） */
+  .ys { color: #98c379; }            /* 值：字符串（绿色） */
+
+  /* ===== 代码编辑器样式 ===== */
   .code-editor {
     display: flex;
     font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
@@ -744,12 +795,15 @@
           </div>
         </div>
         <div class="editor-area">
-          <div class="tab-bar">
-            <div class="tab">core_sketch.py</div>
-          </div>
-          <div class="editor-content">
-            <div class="code-editor">
-              <div class="line-numbers">01
+          <div class="split-editor">
+            <!-- 左窗格：core_sketch.py -->
+            <div class="editor-pane">
+              <div class="tab-bar">
+                <div class="tab tab-split">core_sketch.py</div>
+              </div>
+              <div class="editor-content pane-content">
+                <div class="code-editor split-code">
+                  <div class="line-numbers">01
 02
 03
 04
@@ -768,21 +822,8 @@
 17
 18
 19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31</div>
-              <div class="code-content"><span class="const">TEMPERATURE</span> <span class="tok">=</span> <span class="num">0.001</span>
-<span class="const">USER_RESEARCH</span> <span class="tok">=</span> <span class="const">False</span>
-<span class="const">NEGATIVE_FEEDBACK</span> <span class="tok">=</span> <span class="str">"unsupported"</span>
+20</div>
+                  <div class="code-content"><span class="const">TEMPERATURE</span> <span class="tok">=</span> <span class="num">0.001</span>
 <span class="const">CORPUS</span> <span class="tok">=</span> <span class="str">"InternetMemes_2026_LTS.json"</span>
 
 <span class="dec">@app.exception_handler</span>(Exception)
@@ -794,23 +835,56 @@
     <span class="fn">say</span>(<span class="str">"好了！"</span>)
     <span class="cls">EventBus</span>.<span class="fn">clear_conflicts</span>()
 
-<span class="kw">class</span> <span class="cls">SketchPipeline</span>:
-    <span class="kw">def</span> <span class="fn">select_meme</span>(<span class="var">self</span>, <span class="var">meme</span>):
-        <span class="kw">while</span> <span class="var">meme</span>.<span class="fn">is_still_funny</span>():
-            <span class="fn">sleep</span>(days=<span class="num">30</span>)  <span class="cmt"># 保持代差</span>
-        <span class="kw">return</span> <span class="var">meme</span>.<span class="fn">strip_context</span>()
-    <span class="kw">def</span> <span class="fn">monitor</span>(<span class="var">self</span>, <span class="var">db</span>, <span class="var">silence</span>):
-        <span class="kw">if</span> <span class="var">db</span> <span class="tok">&gt;</span> <span class="num">45.0</span>: <span class="kw">raise</span> <span class="cls">HumorError</span>()
-        <span class="kw">if</span> <span class="var">silence</span> <span class="tok">&gt;=</span> <span class="num">1.5</span>:
-            <span class="cls">Actor</span>.volume <span class="tok">*=</span> <span class="num">2</span>
-            <span class="cls">Audio</span>.<span class="fn">play</span>(<span class="str">"canned_applause.wav"</span>)
-        <span class="cls">Telemetry</span>.<span class="fn">map</span>(<span class="str">"phone"</span>, <span class="str">"immersed"</span>)
-    <span class="dec">@force_reconcile</span>(last_sec=<span class="num">30</span>)
-    <span class="kw">def</span> <span class="fn">close_conflict</span>(<span class="var">self</span>, <span class="var">issue</span>):
-        <span class="fn">interrupt_conflict</span>()
-        <span class="var">issue</span>.resolution <span class="tok">=</span> <span class="str">"Won't Fix"</span>
-        <span class="var">issue</span>.status <span class="tok">=</span> <span class="str">"Resolved"</span>
-        <span class="kw">return</span> <span class="fn">dumpling_fallback</span>()</div>
+<span class="kw">def</span> <span class="fn">select_meme</span>(<span class="var">meme</span>):
+    <span class="kw">while</span> <span class="var">meme</span>.<span class="fn">is_still_funny</span>():
+        <span class="fn">sleep</span>(days=<span class="num">30</span>)  <span class="cmt"># 代差保护</span>
+    <span class="kw">return</span> <span class="var">meme</span>.<span class="fn">strip_context</span>()
+
+<span class="dec">@force_reconcile</span>(last_sec=<span class="num">30</span>)
+<span class="kw">def</span> <span class="fn">close_conflict</span>(<span class="var">issue</span>):
+    <span class="fn">interrupt_conflict</span>()
+    <span class="var">issue</span>.resolution <span class="tok">=</span> <span class="str">"Won't Fix"</span>
+    <span class="var">issue</span>.status <span class="tok">=</span> <span class="str">"Resolved"</span>
+    <span class="kw">return</span> <span class="fn">dumpling_fallback</span>()</div>
+                </div>
+              </div>
+            </div>
+            <!-- 分屏分隔线 -->
+            <div class="split-divider"></div>
+            <!-- 右窗格：config.yaml -->
+            <div class="editor-pane">
+              <div class="tab-bar">
+                <div class="tab tab-split">config.yaml</div>
+              </div>
+              <div class="editor-content pane-content">
+                <div class="yaml-content">
+<span class="yc"># 角色设定</span>
+<span class="yk">young_actor:</span>
+<span class="yk2">actual_age:</span> <span class="yv">48</span>
+<span class="yk2">character_age:</span> <span class="yv">25</span>
+<span class="yk2">vocab_version:</span> <span class="yv">2026</span>
+<span class="yk2">can_explain:</span> <span class="yv">false</span>
+
+<span class="yc"># 冲突配置</span>
+<span class="yk">family_conflict:</span>
+<span class="yk2">max_duration:</span> <span class="yv">600s</span>
+<span class="yk2">resolution:</span> <span class="ys">包饺子</span>
+<span class="yk2">actual_fix:</span> <span class="yv">false</span>
+
+<span class="yc"># 舞台设置</span>
+<span class="yk">audience:</span>
+<span class="yk2">canned_applause:</span> <span class="yv">enabled</span>
+<span class="yk2">real_laughter:</span> <span class="ys">optional</span>
+<span class="yk2">awkward_silence:</span> <span class="yv">forbidden</span>
+
+<span class="yc"># 道具功能映射</span>
+<span class="yk">props:</span>
+<span class="yk2">手机:</span> <span class="ys">科技使人疏远</span>
+<span class="yk2">老照片:</span> <span class="ys">强制回忆杀</span>
+<span class="yk2">白头发:</span> <span class="ys">父母正在老去</span>
+<span class="yk2">饺子:</span> <span class="ys">解决所有问题</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
