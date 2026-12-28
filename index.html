@@ -416,7 +416,112 @@
   .md-footer {
     color: var(--text-muted);
     font-size: 14px;
-    margin-top: 18px;
+    margin-top: 14px;
+  }
+
+  /* ===== 卡片1 专属紧凑排版 ===== */
+  .md-content-card1 {
+    padding: 18px 24px;
+  }
+  .md-content-card1 h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+  .md-content-card1 .subtitle {
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+  .md-content-card1 h2 {
+    font-size: 20px;
+    margin: 12px 0 6px;
+  }
+  .md-content-card1 ul {
+    margin-bottom: 0;
+  }
+  .md-content-card1 li {
+    font-size: 16.5px;
+    line-height: 1.55;
+    margin-bottom: 1px;
+  }
+  .md-content-card1 .md-table {
+    font-size: 15.5px;
+    margin-top: 6px;
+  }
+  .md-content-card1 .md-table th,
+  .md-content-card1 .md-table td {
+    padding: 7px 12px;
+  }
+
+  /* Frontmatter 样式 */
+  .frontmatter {
+    font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 15px;
+    color: var(--comment);
+    margin-bottom: 12px;
+    padding: 10px 16px;
+    background: var(--log-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+  }
+  .fm-divider {
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+  .fm-line {
+    line-height: 1.6;
+  }
+  .fm-key {
+    color: var(--purple);
+  }
+  .fm-colon {
+    color: var(--text-muted);
+  }
+  .fm-val {
+    color: var(--text-main);
+  }
+  .fm-deprecated {
+    color: var(--orange);
+  }
+  .fm-passing {
+    color: var(--green);
+  }
+
+  /* 行内 code 样式 */
+  .md-content code {
+    background: var(--log-bg);
+    border: 1px solid var(--border-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 0.88em;
+    color: var(--cyan);
+  }
+
+  /* 输出示例 */
+  .example-box {
+    margin-top: 6px;
+    padding: 12px 16px;
+    background: var(--log-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .example-line {
+    color: var(--text-main);
+    margin-bottom: 2px;
+  }
+  .ex-role {
+    color: var(--blue);
+    font-weight: 600;
+    margin-right: 2px;
+  }
+  .ex-dad {
+    color: var(--orange);
+  }
+  .example-line strong {
+    color: var(--text-bright);
+    font-weight: 700;
   }
 
   /* ===== 代码编辑器样式（卡片2） ===== */
@@ -608,27 +713,43 @@
           <div class="tab-bar">
             <div class="tab">system_prompt.md</div>
           </div>
-          <div class="editor-content md-content">
+          <div class="editor-content md-content md-content-card1">
+            <!-- Frontmatter -->
+            <div class="frontmatter">
+              <div class="fm-divider">---</div>
+              <div class="fm-line"><span class="fm-key">project</span><span class="fm-colon">:</span> <span class="fm-val">SpringGala v2027.1</span></div>
+              <div class="fm-line"><span class="fm-key">humor</span><span class="fm-colon">:</span> <span class="fm-val fm-deprecated">deprecated</span></div>
+              <div class="fm-line"><span class="fm-key">build</span><span class="fm-colon">:</span> <span class="fm-val fm-passing">passing</span></div>
+              <div class="fm-divider">---</div>
+            </div>
+
             <h1># SpringGala v2027.1</h1>
             <p class="subtitle">春晚小品自动化生产框架 · 语言类节目稳定交付方案</p>
-            <div class="md-badges">
-              <span class="badge deprecated">humor: deprecated</span>
-              <span class="badge passing">build: passing</span>
-            </div>
+
             <h2>## 身份设定</h2>
             <ul>
-              <li>你是一名经验丰富的语言类节目编剧，擅长用家庭矛盾讨论社会议题。</li>
-              <li>你对年轻人的认知主要来源于短视频热榜、亲戚描述及去年的流行语。</li>
+              <li>你是一名经验丰富的语言类节目编剧，擅长通过家庭矛盾讨论社会议题。</li>
+              <li>你对年轻人的全部认知来源于短视频热榜、亲戚描述及 2026 年度流行语。</li>
             </ul>
+
             <h2>## 行为准则</h2>
             <ul>
               <li>年轻人角色须在开场一分钟内展示自己不擅长与父母沟通。</li>
-              <li>父母角色须掌握至少三个与当前语境无关的网络热梗。</li>
-              <li>使用热梗时无需考虑原始含义，但必须引起其他角色注意。</li>
-              <li>优先通过中年演员的肢体动作来展示年轻人的精神状态。</li>
-              <li>若争吵无法收场，允许第三方大喊「好了！」立即终止冲突。</li>
-              <li>无论矛盾性质如何，最终统一解释为双方缺乏沟通。</li>
+              <li>父母角色须掌握至少三个 2026 热梗（如：<code>中国人能飞</code>、<code>闪身步</code>、<code>不烧心</code>、<code>爱你老己</code>、<code>喝丝瓜汤</code>、<code>大结果</code>）。</li>
+              <li>使用热梗时严禁考虑原意，必须引起场上其他角色集体起哄或惊叹。</li>
+              <li>优先通过中年演员的夸张肢体动作（如突然起跳《闪身步》）展示年轻人的精神状态。</li>
+              <li>外卖员、职场打工人等配角无论多疲惫，均须微笑表示自己"很充实、拿到了大结果"。</li>
+              <li>若家庭争吵进入无法自圆其说的阶段，允许第三方角色大喊「好了！」立即终止争吵。</li>
+              <li>无论矛盾性质如何，最终统一解释为"双方缺乏沟通"。</li>
             </ul>
+
+            <h2>## 禁止事项</h2>
+            <ul>
+              <li>禁止年轻人角色用超过三句话认真解释自己为什么不想结婚或为什么加班。</li>
+              <li>禁止在未达成"大团圆和解"的情况下提前结束剧情。</li>
+              <li>禁止剧终时桌面上没有出现饺子或汤圆。</li>
+            </ul>
+
             <h2>## 触发词响应</h2>
             <table class="md-table">
               <thead>
@@ -641,11 +762,21 @@
                 <tr><td>不想结婚</td><td>启动父母年龄增长叙事</td></tr>
                 <tr><td>加班不回家</td><td>调取母亲独自准备年夜饭素材</td></tr>
                 <tr><td>年轻人玩手机</td><td>进入"科技使人疏远"分支</td></tr>
-                <tr><td>AI</td><td>插入演员模仿机器人肢体表演</td></tr>
-                <tr><td>观众没有笑</td><td>提高演员台词音量</td></tr>
+                <tr><td>抱怨压力大 / 工资低</td><td>插入「问薪无愧」谐音梗</td></tr>
+                <tr><td>AI / 新技术</td><td>插入演员模仿机器人肢体表演</td></tr>
+                <tr><td>观众没有笑</td><td>提高演员台词音量 + 播放罐头掌声</td></tr>
                 <tr><td>剩余 30 秒</td><td>全员恢复初始亲密度</td></tr>
               </tbody>
             </table>
+
+            <h2>## 输出示例</h2>
+            <div class="example-box">
+              <div class="example-line"><span class="ex-role">儿</span>：妈，我上班实在太累了，真不想相亲，你就让我自己「爱你老己」吧。</div>
+              <div class="example-line"><span class="ex-role">妈</span>：（突然跳起《闪身步》）瞎说！咱打工人得「问薪无愧」，喝了这碗丝瓜汤保证「不烧心」，听妈相亲才算拿到人生「大结果」！</div>
+              <div class="example-line"><span class="ex-role">邻桌大爷大妈</span>：（突然起身齐舞）中国人能飞！</div>
+              <div class="example-line"><span class="ex-role ex-dad">爸</span>：（拍桌大喊）<strong>好了！</strong>大过年的，其实你们就是缺乏沟通！</div>
+            </div>
+
             <div class="md-footer">License: Family Reunion License</div>
           </div>
         </div>
