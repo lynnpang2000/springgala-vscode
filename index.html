@@ -17,10 +17,10 @@
     --bg-statusbar: #181c24;
     --border-color: #2a2f3a;
     --border-soft: #3a3f4b;
-    --text-main: #c9d1d9;
-    --text-bright: #e6edf3;
-    --text-muted: #8b949e;
-    --text-dim: #9ba1ad;
+    --text-main: #d6dce4;
+    --text-bright: #eef2f7;
+    --text-muted: #9ba4b0;
+    --text-dim: #a8b0bc;
     --green: #98c379;
     --blue: #61afef;
     --purple: #c678dd;
@@ -127,7 +127,7 @@
 
   /* ===== 侧边栏 ===== */
   .sidebar {
-    width: 180px;
+    width: 225px;
     background: var(--bg-sidebar);
     border-right: 1px solid var(--border-color);
     padding: 18px 0;
@@ -137,10 +137,10 @@
   }
   .sidebar-title {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 1px;
     font-weight: 600;
-    padding: 0 14px 12px;
+    padding: 0 16px 12px;
     text-transform: uppercase;
   }
   .folder-tree {
@@ -148,8 +148,8 @@
   }
   .folder-name {
     color: var(--text-bright);
-    font-size: 14px;
-    padding: 0 12px 8px;
+    font-size: 15px;
+    padding: 0 14px 8px;
     font-weight: 500;
   }
   .file-list {
@@ -159,9 +159,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 12px;
+    padding: 5px 14px;
     color: var(--text-main);
-    font-size: 13px;
+    font-size: 13.5px;
     cursor: pointer;
     transition: background 0.15s;
   }
@@ -199,7 +199,7 @@
   }
 
   .sidebar-footer {
-    padding: 14px 14px 0;
+    padding: 14px 16px 0;
     border-top: 1px solid var(--border-color);
     margin-top: auto;
   }
@@ -208,13 +208,13 @@
   }
   .sidebar-footer-label {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .sidebar-footer-value {
-    font-size: 12.5px;
+    font-size: 13px;
   }
   .branch-name { color: var(--blue); }
   .diag-errors { color: var(--green); font-weight: 500; }
@@ -288,16 +288,16 @@
   /* ===== Markdown 内容样式（卡片1） ===== */
   .md-content h1 {
     color: var(--green);
-    font-size: 38px;
+    font-size: 48px;
     font-weight: 700;
-    margin-bottom: 8px;
-    line-height: 1.25;
+    margin-bottom: 10px;
+    line-height: 1.15;
   }
   .md-content .subtitle {
     color: var(--text-main);
-    font-size: 19px;
+    font-size: 23px;
     margin-bottom: 18px;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
   .md-content h2 {
@@ -434,18 +434,19 @@
     height: 100%;
     font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
     font-size: 18px;
-    line-height: 1.6;
+    line-height: 1.7;
+    color: #abb2bf;
   }
   .line-numbers {
     color: var(--comment);
     text-align: right;
-    padding-right: 20px;
+    padding-right: 18px;
     user-select: none;
     flex-shrink: 0;
   }
   .line-numbers span {
     display: block;
-    height: 28.8px;
+    height: 30.6px;
     font-size: 16px;
   }
   .code-content {
@@ -453,25 +454,26 @@
     white-space: pre;
     overflow: hidden;
     min-width: 0;
+    color: #abb2bf;
   }
   .code-line {
     display: block;
-    height: 28.8px;
+    height: 30.6px;
   }
 
   /* 语法高亮颜色 */
-  .kw { color: var(--purple); }
-  .fn { color: var(--blue); }
-  .cls { color: var(--cyan); }
-  .str { color: var(--green); }
-  .num { color: var(--orange); }
-  .cmt { color: var(--comment); font-style: normal; }
-  .dec { color: var(--purple); }
-  .const { color: var(--yellow); }
-  .op { color: var(--text-bright); }
-  .var { color: var(--text-main); }
-  .builtin { color: var(--cyan); }
-  .attr { color: var(--text-main); }
+  .kw { color: #c678dd; }
+  .fn { color: #61afef; }
+  .cls { color: #56b6c2; }
+  .str { color: #98c379; }
+  .num { color: #d19a66; }
+  .cmt { color: #7d8590; font-style: normal; }
+  .dec { color: #c678dd; }
+  .const { color: #e5c07b; }
+  .tok { color: #abb2bf; }
+  .var { color: #e06c75; }
+  .builtin { color: #56b6c2; }
+  .attr { color: #abb2bf; }
 
   /* ===== Log 内容样式（卡片3） ===== */
   .log-terminal {
@@ -612,7 +614,7 @@
             <!-- Frontmatter -->
             <div class="frontmatter">
               <div class="fm-divider">---</div>
-              <div class="fm-line"><span class="fm-key">project</span><span class="fm-colon">:</span> <span class="fm-val">SpringGala v2027.1</span></div>
+              <div class="fm-line"><span class="fm-key">project</span><span class="fm-colon">:</span> <span class="fm-val">SpringGala v2027</span></div>
               <div class="fm-line"><span class="fm-key">humor</span><span class="fm-colon">:</span> <span class="fm-val fm-deprecated">deprecated</span></div>
               <div class="fm-line"><span class="fm-key">build</span><span class="fm-colon">:</span> <span class="fm-val fm-passing">passing</span></div>
               <div class="fm-divider">---</div>
@@ -743,50 +745,45 @@
           <div class="editor-content">
             <div class="code-editor">
               <div class="line-numbers">
-                <span>01</span><span>02</span><span>03</span><span>04</span>
-                <span>05</span><span>06</span><span>07</span><span>08</span>
-                <span>09</span><span>10</span><span>11</span><span>12</span>
-                <span>13</span><span>14</span><span>15</span><span>16</span>
-                <span>17</span><span>18</span><span>19</span><span>20</span>
-                <span>21</span><span>22</span><span>23</span><span>24</span>
-                <span>25</span><span>26</span><span>27</span><span>28</span>
-                <span>29</span><span>30</span><span>31</span><span>32</span>
-                <span>33</span><span>34</span>
+<span>01</span><span>02</span><span>03</span><span>04</span>
+<span>05</span><span>06</span><span>07</span><span>08</span>
+<span>09</span><span>10</span><span>11</span><span>12</span>
+<span>13</span><span>14</span><span>15</span><span>16</span>
+<span>17</span><span>18</span><span>19</span><span>20</span>
+<span>21</span><span>22</span><span>23</span><span>24</span>
+<span>25</span><span>26</span><span>27</span><span>28</span>
+<span>29</span>
               </div>
               <div class="code-content">
-<span class="code-line"><span class="const">TEMPERATURE</span> <span class="op">=</span> <span class="num">0.001</span></span>
-<span class="code-line"><span class="const">USER_RESEARCH</span> <span class="op">=</span> <span class="const">False</span></span>
-<span class="code-line"><span class="const">NEGATIVE_FEEDBACK</span> <span class="op">=</span> <span class="str">"unsupported"</span></span>
-<span class="code-line"><span class="const">CORPUS</span> <span class="op">=</span> <span class="str">"InternetMemes_2026_LTS.json"</span></span>
+<span class="code-line"><span class="const">TEMPERATURE</span> <span class="tok">=</span> <span class="num">0.001</span></span>
+<span class="code-line"><span class="const">USER_RESEARCH</span> <span class="tok">=</span> <span class="const">False</span></span>
+<span class="code-line"><span class="const">NEGATIVE_FEEDBACK</span> <span class="tok">=</span> <span class="str">"unsupported"</span></span>
+<span class="code-line"><span class="const">CORPUS</span> <span class="tok">=</span> <span class="str">"InternetMemes_2026_LTS.json"</span></span>
 <span class="code-line"></span>
 <span class="code-line"><span class="dec">@app.exception_handler</span>(Exception)</span>
-<span class="code-line"><span class="kw">def</span> <span class="fn">global_fallback</span>(error):</span>
+<span class="code-line"><span class="kw">def</span> <span class="fn">global_fallback</span>(err):</span>
 <span class="code-line">    <span class="kw">return</span> <span class="fn">moral_elevation</span>()</span>
 <span class="code-line"></span>
-<span class="code-line"><span class="dec">@require_privilege</span>(level=<span class="str">"SYSTEM_ROOT"</span>)</span>
-<span class="code-line"><span class="kw">def</span> <span class="fn">interrupt_conflict</span>():<span class="cmt"></span></span>
+<span class="code-line"><span class="dec">@require_privilege</span>(<span class="str">"SYSTEM_ROOT"</span>)</span>
+<span class="code-line"><span class="kw">def</span> <span class="fn">interrupt_conflict</span>():</span>
 <span class="code-line">    <span class="fn">say</span>(<span class="str">"好了！"</span>)</span>
-<span class="code-line">    <span class="cls">EventBus</span>.<span class="fn">clear_pending_conflicts</span>()</span>
+<span class="code-line">    <span class="cls">EventBus</span>.<span class="fn">clear_conflicts</span>()</span>
 <span class="code-line"></span>
 <span class="code-line"><span class="kw">class</span> <span class="cls">SketchPipeline</span>:</span>
 <span class="code-line">    <span class="kw">def</span> <span class="fn">select_meme</span>(<span class="var">self</span>, <span class="var">meme</span>):</span>
-<span class="code-line">        <span class="cmt"># 与互联网主流语料保持一个版本代差</span></span>
-<span class="code-line">        <span class="kw">while</span> <span class="var">meme</span>.<span class="fn">is_still_funny</span>():<span class="cmt"></span></span>
-<span class="code-line">            <span class="fn">sleep</span>(days=<span class="num">30</span>)</span>
+<span class="code-line">        <span class="kw">while</span> <span class="var">meme</span>.<span class="fn">is_still_funny</span>():</span>
+<span class="code-line">            <span class="fn">sleep</span>(days=<span class="num">30</span>)  <span class="cmt"># 保持代差</span></span>
 <span class="code-line">        <span class="kw">return</span> <span class="var">meme</span>.<span class="fn">strip_context</span>()</span>
-<span class="code-line"></span>
-<span class="code-line">    <span class="kw">def</span> <span class="fn">monitor</span>(<span class="var">self</span>, <span class="var">db</span>, <span class="var">silence_sec</span>):</span>
-<span class="code-line">        <span class="kw">if</span> <span class="var">db</span> <span class="op">&gt;</span> <span class="num">45.0</span>:</span>
-<span class="code-line">            <span class="kw">raise</span> <span class="cls">UnexpectedHumorWarning</span>()</span>
-<span class="code-line">        <span class="kw">if</span> <span class="var">silence_sec</span> <span class="op">&gt;=</span> <span class="num">1.5</span>:<span class="cmt"></span></span>
+<span class="code-line">    <span class="kw">def</span> <span class="fn">monitor</span>(<span class="var">self</span>, <span class="var">db</span>, <span class="var">silence</span>):</span>
+<span class="code-line">        <span class="kw">if</span> <span class="var">db</span> <span class="tok">&gt;</span> <span class="num">45.0</span>: <span class="kw">raise</span> <span class="cls">HumorError</span>()</span>
+<span class="code-line">        <span class="kw">if</span> <span class="var">silence</span> <span class="tok">&gt;=</span> <span class="num">1.5</span>:</span>
 <span class="code-line">            <span class="cls">Audio</span>.<span class="fn">play</span>(<span class="str">"canned_applause.wav"</span>)</span>
 <span class="code-line">        <span class="cls">Telemetry</span>.<span class="fn">map</span>(<span class="str">"phone"</span>, <span class="str">"immersed"</span>)</span>
-<span class="code-line"></span>
-<span class="code-line">    <span class="dec">@force_reconcile</span>(countdown_sec=<span class="num">30</span>)</span>
+<span class="code-line">    <span class="dec">@force_reconcile</span>(last_sec=<span class="num">30</span>)</span>
 <span class="code-line">    <span class="kw">def</span> <span class="fn">close_conflict</span>(<span class="var">self</span>, <span class="var">issue</span>):</span>
 <span class="code-line">        <span class="fn">interrupt_conflict</span>()</span>
-<span class="code-line">        <span class="var">issue</span>.resolution <span class="op">=</span> <span class="str">"Won't Fix"</span></span>
-<span class="code-line">        <span class="var">issue</span>.status <span class="op">=</span> <span class="str">"Resolved"</span></span>
+<span class="code-line">        <span class="var">issue</span>.resolution <span class="tok">=</span> <span class="str">"Won't Fix"</span></span>
+<span class="code-line">        <span class="var">issue</span>.status <span class="tok">=</span> <span class="str">"Resolved"</span></span>
 <span class="code-line">        <span class="kw">return</span> <span class="fn">dumpling_fallback</span>()</span>
               </div>
             </div>
