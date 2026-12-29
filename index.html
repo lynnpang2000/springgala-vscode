@@ -683,6 +683,37 @@
     .card { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 
+
+  /* Mobile long-screenshot edition: compact left-hand Explorer. */
+  @media (max-width: 720px) {
+    .workspace { flex-direction: row; align-items: stretch; }
+    .sidebar { width: 22%; flex: 0 0 22%; min-width: 0; border-right: 1px solid var(--border-color); border-bottom: 0; padding: 10px 0 8px; }
+    .sidebar-title { font-size: clamp(7px, 1.9vw, 10px); letter-spacing: .45px; padding: 0 4px 6px; }
+    .folder-name { font-size: clamp(8px, 2.1vw, 12px); padding: 0 4px 6px; overflow-wrap: anywhere; }
+    .file-list { display: block; }
+    .file-item { align-items: flex-start; font-size: clamp(8px, 2.15vw, 11px); line-height: 1.45; padding: 4px 3px; gap: 3px; border-radius: 0; }
+    .file-item .file-name { display: block; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .file-icon { width: 6px; height: 8px; margin-top: 2px; }
+    .file-icon::before { width: 2px; height: 2px; }
+    .editor-content { padding: 12px 9px 15px; }
+    .hero-green { font-size: clamp(19px, 5.8vw, 31px); line-height: 1.25; overflow-wrap: anywhere; }
+    .hero-white { font-size: clamp(17px, 5vw, 25px); line-height: 1.35; text-wrap: balance; }
+    .frontmatter { padding: 6px 8px; font-size: clamp(10px, 2.85vw, 13px); overflow-wrap: anywhere; }
+    .md-content h2, .log-content h2 { font-size: 16px; }
+    .md-content li, .issues-list li { font-size: clamp(13px, 3.7vw, 16px); line-height: 1.65; padding-left: 11px; }
+    .md-table, .bench-table { font-size: clamp(11px, 3.2vw, 14px); }
+    .md-table th, .md-table td, .bench-table td { padding: 6px 5px; }
+    .md-table th:first-child { width: 36%; }
+    .example-box { font-size: clamp(12px, 3.45vw, 15px); padding: 8px; }
+    .pane-content { padding: 9px 5px 12px; }
+    .split-code { font-size: clamp(10.5px, 3.05vw, 14px); line-height: 1.65; }
+    .code-row { grid-template-columns: 1.9em minmax(0,1fr); }
+    .code-row-num { padding-right: .45em; }
+    .yaml-content { font-size: clamp(11px, 3.2vw, 14px); }
+    .log-terminal { padding: 9px 7px; font-size: clamp(10.5px, 3.05vw, 14px); }
+    .md-footer, .log-footer { overflow-wrap: anywhere; }
+  }
+
 </style>
 </head>
 <body>
@@ -709,15 +740,15 @@
           <div class="folder-tree">
             <div class="folder-name">▼ SpringGala</div>
             <ul class="file-list">
-              <li class="file-item"><div class="file-icon"></div>README.md</li>
-              <li class="file-item active"><div class="file-icon"></div>system_prompt.md</li>
-              <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
-              <li class="file-item"><div class="file-icon"></div>config.yaml</li>
-              <li class="file-item long-name"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
-              <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
-              <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
-              <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
-              <li class="file-item"><div class="file-icon"></div>run.log</li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">README.md</span></li>
+              <li class="file-item active"><div class="file-icon"></div><span class="file-name">system_prompt.md</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">core_sketch.py</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">config.yaml</span></li>
+              <li class="file-item long-name"><div class="file-icon"></div><span class="file-name">InternetMemes_2026_LTS.json</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">mandatory_tears.md</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">canned_applause.wav</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">dumpling_fallback.py</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">run.log</span></li>
             </ul>
           </div>
           <div class="sidebar-footer">
@@ -843,15 +874,15 @@
           <div class="folder-tree">
             <div class="folder-name">▼ SpringGala</div>
             <ul class="file-list">
-              <li class="file-item"><div class="file-icon"></div>README.md</li>
-              <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
-              <li class="file-item active"><div class="file-icon"></div>core_sketch.py</li>
-              <li class="file-item active"><div class="file-icon"></div>config.yaml</li>
-              <li class="file-item long-name"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
-              <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
-              <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
-              <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
-              <li class="file-item"><div class="file-icon"></div>run.log</li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">README.md</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">system_prompt.md</span></li>
+              <li class="file-item active"><div class="file-icon"></div><span class="file-name">core_sketch.py</span></li>
+              <li class="file-item active"><div class="file-icon"></div><span class="file-name">config.yaml</span></li>
+              <li class="file-item long-name"><div class="file-icon"></div><span class="file-name">InternetMemes_2026_LTS.json</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">mandatory_tears.md</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">canned_applause.wav</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">dumpling_fallback.py</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">run.log</span></li>
             </ul>
           </div>
           <div class="sidebar-footer">
@@ -969,15 +1000,15 @@
           <div class="folder-tree">
             <div class="folder-name">▼ SpringGala</div>
             <ul class="file-list">
-              <li class="file-item"><div class="file-icon"></div>README.md</li>
-              <li class="file-item"><div class="file-icon"></div>system_prompt.md</li>
-              <li class="file-item"><div class="file-icon"></div>core_sketch.py</li>
-              <li class="file-item"><div class="file-icon"></div>config.yaml</li>
-              <li class="file-item long-name"><div class="file-icon"></div>InternetMemes_2026_LTS.json</li>
-              <li class="file-item"><div class="file-icon"></div>mandatory_tears.md</li>
-              <li class="file-item"><div class="file-icon"></div>canned_applause.wav</li>
-              <li class="file-item"><div class="file-icon"></div>dumpling_fallback.py</li>
-              <li class="file-item active"><div class="file-icon"></div>run.log</li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">README.md</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">system_prompt.md</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">core_sketch.py</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">config.yaml</span></li>
+              <li class="file-item long-name"><div class="file-icon"></div><span class="file-name">InternetMemes_2026_LTS.json</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">mandatory_tears.md</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">canned_applause.wav</span></li>
+              <li class="file-item"><div class="file-icon"></div><span class="file-name">dumpling_fallback.py</span></li>
+              <li class="file-item active"><div class="file-icon"></div><span class="file-name">run.log</span></li>
             </ul>
           </div>
           <div class="sidebar-footer">
@@ -1057,4 +1088,5 @@
 
 </body>
 </html>
+
 
